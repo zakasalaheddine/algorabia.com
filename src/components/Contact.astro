@@ -1,0 +1,53 @@
+---
+import { CONTACT } from '../consts';
+
+const subject = encodeURIComponent('Project inquiry — Algorabia');
+const bodyText = encodeURIComponent(
+  "Hi Algorabia,\n\nWe're working on:\n\nOur store / site:\nTimeline:\nBudget range:\n\nThanks,",
+);
+const mailto = `mailto:${CONTACT.email}?subject=${subject}&body=${bodyText}`;
+---
+
+<section id="contact" class="relative scroll-mt-24 py-24 lg:py-32">
+  <div class="wrap">
+    <div class="grain relative overflow-hidden rounded-[2rem] border border-line bg-gradient-to-b from-ink-700 to-ink-900 px-7 py-16 text-center sm:px-12 lg:py-24">
+      <!-- atmosphere -->
+      <div class="pointer-events-none absolute inset-0">
+        <div class="animate-glow-drift absolute -top-24 left-1/2 h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-amber/20 blur-[120px]"></div>
+      </div>
+
+      <div class="relative mx-auto max-w-2xl">
+        <p class="eyebrow" data-reveal>Contact</p>
+        <h2 class="mt-5 font-display text-4xl font-bold leading-tight tracking-tight sm:text-6xl" data-reveal style="--reveal-delay: 60ms">
+          Let's build something that <span class="text-gradient">compounds.</span>
+        </h2>
+        <p class="mx-auto mt-6 max-w-lg text-lg text-bone-muted" data-reveal style="--reveal-delay: 120ms">
+          Tell us about your store, your funnel, or the AI problem you keep
+          putting off. We'll reply with a straight answer on whether — and how —
+          we can help.
+        </p>
+
+        <div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row" data-reveal style="--reveal-delay: 180ms">
+          <a
+            href={CONTACT.bookingUrl}
+            target="_blank"
+            rel="noopener"
+            data-cal-link={CONTACT.calLink}
+            data-cal-config='{"layout":"month_view"}'
+            class="btn-primary"
+          >
+            Book a Call
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a href={mailto} class="btn-ghost">Email us</a>
+        </div>
+
+        <a href={`mailto:${CONTACT.email}`} class="mt-8 inline-block font-mono text-sm text-amber underline-offset-4 hover:underline" data-reveal style="--reveal-delay: 220ms">
+          {CONTACT.email}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,55 @@
+---
+const points = [
+  {
+    title: 'AI-native, not AI-sprinkled',
+    body: 'We design with AI in the architecture from the start — so automation and intelligence are load-bearing, not a chatbot bolted on at the end.',
+  },
+  {
+    title: 'Full-stack under one roof',
+    body: 'Design, code, AI, and media buying handled by one team. No agency telephone game between five vendors who never talk.',
+  },
+  {
+    title: 'MENA + global reach',
+    body: 'Rooted in the MENA region, fluent with global platforms and audiences. Bilingual, cross-market, and comfortable on both sides of the world.',
+  },
+  {
+    title: 'Measurable, or it didn’t happen',
+    body: 'Everything we ship is instrumented. We report on revenue, ROAS, and conversion — not vanity metrics or vague “engagement.”',
+  },
+];
+---
+
+<section id="why" class="relative scroll-mt-24 border-t border-line py-24 lg:py-32">
+  <div class="wrap">
+    <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <p class="eyebrow" data-reveal>Why Algorabia</p>
+        <h2 class="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl" data-reveal style="--reveal-delay: 60ms">
+          The reasons clients stay.
+        </h2>
+        <p class="mt-5 max-w-md text-lg text-bone-muted" data-reveal style="--reveal-delay: 120ms">
+          Plenty of teams can make a website. Few can connect the build, the AI,
+          and the ad spend into one accountable system — and back it with
+          products of their own.
+        </p>
+        <a href="#contact" class="btn-ghost mt-8" data-reveal style="--reveal-delay: 180ms">
+          Start a conversation
+        </a>
+      </div>
+
+      <ul class="grid gap-px overflow-hidden rounded-xl2 border border-line bg-line sm:grid-cols-2">
+        {
+          points.map((p, i) => (
+            <li class="group bg-ink-800/80 p-7 transition-colors hover:bg-ink-700" data-reveal style={`--reveal-delay: ${i * 80}ms`}>
+              <span class="grid h-9 w-9 place-items-center rounded-lg border border-amber/30 font-mono text-sm text-amber">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 class="mt-5 font-display text-lg font-bold text-bone">{p.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-bone-muted">{p.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

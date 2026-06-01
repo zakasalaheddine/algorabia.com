@@ -1,43 +1,61 @@
-# Astro Starter Kit: Minimal
+# Algorabia — marketing site
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Single-page marketing site for **Algorabia LLC**, a web development & AI studio
+specializing in ecommerce and media buying.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Built with **Astro 6 + TypeScript + Tailwind CSS** (`@astrojs/tailwind`).
+Static output, deploy-ready for Vercel. Ships ~zero JS except a tiny mobile-nav
+toggle and a scroll-reveal observer.
 
-## 🚀 Project Structure
+> **Note on `.npmrc`:** `@astrojs/tailwind@6` declares a conservative peer range
+> (`astro ^3||^4||^5`) but works correctly on Astro 6. The repo's `.npmrc` sets
+> `legacy-peer-deps=true` so `npm install` resolves cleanly on fresh checkouts
+> (including Vercel) instead of erroring on the stale peer range.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Stack
+
+| Concern        | Choice                                             |
+| :------------- | :------------------------------------------------- |
+| Framework      | Astro 6 (`output: 'static'`)                       |
+| Styling        | Tailwind v3 via `@astrojs/tailwind`                |
+| Fonts (Google) | Bricolage Grotesque · Hanken Grotesk · JetBrains Mono |
+| Theme          | Warm near-black, single amber/gold accent          |
+
+## Project structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── consts.ts              ← edit copy/links here first (email, booking URL, nav, SEO)
+├── layouts/Layout.astro   ← <head>, SEO/OG tags, fonts, reveal + JSON-LD scripts
+├── pages/index.astro      ← composes the single page from section components
+├── styles/global.css      ← design tokens, buttons/cards, grid + grain, reveal CSS
+└── components/
+    ├── Header.astro        Hero.astro       Services.astro
+    ├── Process.astro       BuiltByUs.astro  WhyAlgorabia.astro
+    ├── Contact.astro       Footer.astro     Logo.astro
+tailwind.config.mjs        ← colors, fonts, animations
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Editing
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- **Links & contact info** — `src/consts.ts` (`CONTACT.email`, `CONTACT.calLink`,
+  `CONTACT.bookingUrl`). "Book a Call" opens a **Cal.com popup** for `calLink`
+  (the slug after `cal.com/`); `bookingUrl` is the no-JS fallback link. "Email us"
+  uses a prefilled `mailto:`. The popup is themed/branded in `src/layouts/Layout.astro`.
+- **SEO / Open Graph** — `src/consts.ts` (`SITE` block). Drop a 1200×630 image at
+  `public/og.png` to set the social preview (referenced by `SITE.ogImage`).
+- **Copy** — each section's text lives at the top of its `.astro` component.
+- **Colors / fonts** — `tailwind.config.mjs` + `src/styles/global.css`.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Commands
 
-## 🧞 Commands
+| Command           | Action                                  |
+| :---------------- | :-------------------------------------- |
+| `npm run dev`     | Dev server at `localhost:4321`          |
+| `npm run build`   | Build static site to `./dist/`          |
+| `npm run preview` | Preview the production build locally    |
 
-All commands are run from the root of the project, from a terminal:
+## Deploy to Vercel
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Import the repo — Vercel auto-detects Astro (build `astro build`, output `dist/`).
+No adapter or extra config required for static output.

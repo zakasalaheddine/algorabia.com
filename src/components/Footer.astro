@@ -1,0 +1,42 @@
+---
+import Logo from './Logo.astro';
+import { NAV, CONTACT, SITE } from '../consts';
+
+const year = 2026; // build-time constant; bump as needed
+---
+
+<footer class="border-t border-line">
+  <div class="wrap py-12">
+    <div class="flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
+      <div class="max-w-xs">
+        <Logo />
+        <p class="mt-4 text-sm text-bone-muted">
+          Web development & AI solutions for commerce. Specializing in ecommerce
+          and media buying.
+        </p>
+      </div>
+
+      <nav aria-label="Footer" class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        {
+          NAV.map((item) => (
+            <a href={item.href} class="text-sm text-bone-muted transition-colors hover:text-bone">
+              {item.label}
+            </a>
+          ))
+        }
+        <a href={`mailto:${CONTACT.email}`} class="text-sm text-bone-muted transition-colors hover:text-bone">
+          {CONTACT.email}
+        </a>
+      </nav>
+    </div>
+
+    <div class="mt-10 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <p class="font-mono text-xs text-bone-faint">
+        © {year} {SITE.legalName}. All rights reserved.
+      </p>
+      <p class="font-mono text-xs text-bone-faint">
+        Made in MENA · shipped worldwide
+      </p>
+    </div>
+  </div>
+</footer>

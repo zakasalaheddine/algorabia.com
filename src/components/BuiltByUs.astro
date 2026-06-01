@@ -1,0 +1,81 @@
+---
+const assets = [
+  {
+    kind: 'Etsy Store',
+    name: 'Handmade & print-on-demand',
+    body: 'A live Etsy shop we run end to end — listings, SEO, fulfillment, and ads. Where we test what actually sells before we recommend it to clients.',
+    status: 'Live',
+    span: 'lg:col-span-3',
+    metric: 'Marketplace',
+  },
+  {
+    kind: 'Ecommerce Stores',
+    name: 'Our own DTC brands',
+    body: 'Independent stores we own and scale with paid media — proof that we can build and grow a funnel, not just describe one.',
+    status: 'Live',
+    span: 'lg:col-span-3',
+    metric: 'Shopify + Ads',
+  },
+  {
+    kind: 'SaaS',
+    name: 'AI products in the works',
+    body: 'Software we are building for ourselves first — tools born from real ecommerce and media-buying problems we keep running into.',
+    status: 'Coming Soon',
+    span: 'lg:col-span-6',
+    metric: 'In development',
+  },
+];
+---
+
+<section id="work" class="relative scroll-mt-24 py-24 lg:py-32">
+  <div class="wrap">
+    <div class="max-w-2xl">
+      <p class="eyebrow" data-reveal>Built by us</p>
+      <h2 class="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl" data-reveal style="--reveal-delay: 60ms">
+        We run real products — not just client decks.
+      </h2>
+      <p class="mt-5 text-lg text-bone-muted" data-reveal style="--reveal-delay: 120ms">
+        The fastest way to trust a studio with your store is to see them operate
+        their own. Here's what we build and run for ourselves.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-5 lg:grid-cols-6">
+      {
+        assets.map((a, i) => (
+          <article
+            class={`card group flex min-h-[15rem] flex-col justify-between p-7 ${a.span}`}
+            data-reveal
+            style={`--reveal-delay: ${i * 90}ms`}
+          >
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="font-mono text-[0.7rem] uppercase tracking-widest text-amber/80">{a.metric}</span>
+                <h3 class="mt-2 font-display text-2xl font-bold text-bone">{a.kind}</h3>
+                <p class="mt-0.5 text-sm text-bone-faint">{a.name}</p>
+              </div>
+              <span
+                class={
+                  a.status === 'Coming Soon'
+                    ? 'shrink-0 rounded-full border border-amber/40 bg-amber/10 px-3 py-1 font-mono text-[0.65rem] uppercase tracking-wider text-amber'
+                    : 'shrink-0 rounded-full border border-line px-3 py-1 font-mono text-[0.65rem] uppercase tracking-wider text-bone-muted'
+                }
+              >
+                <span class="inline-flex items-center gap-1.5">
+                  {a.status !== 'Coming Soon' && (
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px] shadow-emerald-400/70" />
+                  )}
+                  {a.status}
+                </span>
+              </span>
+            </div>
+
+            <p class="mt-6 max-w-xl text-[0.975rem] leading-relaxed text-bone-muted">{a.body}</p>
+
+            <div class="pointer-events-none absolute -bottom-20 -right-10 h-48 w-48 rounded-full bg-amber/[0.07] opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

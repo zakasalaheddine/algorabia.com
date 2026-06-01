@@ -1,0 +1,23 @@
+---
+// Algorabia wordmark — an "algebraic" plus-mark glyph + name.
+interface Props {
+  class?: string;
+}
+const { class: cls = '' } = Astro.props;
+---
+
+<a href="#top" class={`group inline-flex items-center gap-2.5 ${cls}`} aria-label="Algorabia — home">
+  <span class="relative inline-flex items-center">
+    <img
+      src="/logo.svg"
+      alt=""
+      width="53"
+      height="32"
+      class="h-8 w-auto transition-transform duration-300 group-hover:scale-105"
+    />
+    <span class="absolute inset-0 -z-10 rounded-full bg-amber/25 opacity-0 blur-lg transition-opacity duration-300 group-hover:opacity-100"></span>
+  </span>
+  <span class="font-display text-lg font-bold tracking-tight text-bone">
+    Algorabia
+  </span>
+</a>

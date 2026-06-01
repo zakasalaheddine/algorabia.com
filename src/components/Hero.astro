@@ -1,0 +1,91 @@
+---
+import { CONTACT } from '../consts';
+
+const stats = [
+  { value: 'Ecommerce', label: 'storefronts that convert' },
+  { value: 'AI-native', label: 'systems, not bolt-ons' },
+  { value: 'MENA + global', label: 'reach, one studio' },
+];
+
+const marquee = [
+  'Shopify',
+  'Headless commerce',
+  'Meta & TikTok Ads',
+  'LLM assistants',
+  'Workflow automation',
+  'Conversion tracking',
+  'Product feeds',
+  'Analytics',
+];
+---
+
+<section id="top" class="relative grain overflow-hidden">
+  <!-- Atmosphere: grid + drifting amber/ember glows -->
+  <div class="grid-bg pointer-events-none absolute inset-0 [mask-image:radial-gradient(120%_90%_at_50%_0%,#000_30%,transparent_75%)]"></div>
+  <div class="pointer-events-none absolute inset-0 overflow-hidden">
+    <div class="animate-glow-drift absolute -top-40 left-1/2 h-[42rem] w-[42rem] -translate-x-1/2 rounded-full bg-amber/20 blur-[140px]"></div>
+    <div class="absolute -right-24 top-32 h-[26rem] w-[26rem] rounded-full bg-ember/15 blur-[150px]"></div>
+  </div>
+
+  <div class="wrap relative pb-20 pt-40 sm:pt-44 lg:pb-28 lg:pt-52">
+    <p class="eyebrow" data-reveal>Web · AI · Ecommerce · Media Buying</p>
+
+    <h1
+      class="mt-6 max-w-4xl font-display text-[2.7rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl"
+      data-reveal
+      style="--reveal-delay: 80ms"
+    >
+      Websites, AI, and the systems that make commerce
+      <span class="text-gradient">compound.</span>
+    </h1>
+
+    <p class="mt-7 max-w-xl text-lg leading-relaxed text-bone-muted" data-reveal style="--reveal-delay: 160ms">
+      Algorabia is a web development and AI studio specializing in ecommerce and
+      media buying. We design, build, and integrate the tools that turn traffic
+      into revenue — then prove it by running our own stores and products.
+    </p>
+
+    <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center" data-reveal style="--reveal-delay: 240ms">
+      <a
+        href={CONTACT.bookingUrl}
+        target="_blank"
+        rel="noopener"
+        data-cal-link={CONTACT.calLink}
+        data-cal-config='{"layout":"month_view"}'
+        class="btn-primary"
+      >
+        Book a Call
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+      <a href="#work" class="btn-ghost">See Our Work</a>
+    </div>
+
+    <!-- Quick proof points -->
+    <dl class="mt-16 grid max-w-2xl grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3" data-reveal style="--reveal-delay: 320ms">
+      {
+        stats.map((s) => (
+          <div class="bg-ink-800/80 px-5 py-5">
+            <dt class="font-display text-xl font-bold text-bone">{s.value}</dt>
+            <dd class="mt-1 text-sm text-bone-muted">{s.label}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+
+  <!-- Capability marquee -->
+  <div class="relative border-y border-line bg-ink-800/40 py-4" aria-hidden="true">
+    <div class="flex w-max animate-marquee gap-8 whitespace-nowrap pr-8 [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]">
+      {
+        [...marquee, ...marquee].map((item) => (
+          <span class="flex items-center gap-8 font-mono text-xs uppercase tracking-widest text-bone-faint">
+            {item}
+            <span class="text-amber/50">+</span>
+          </span>
+        ))
+      }
+    </div>
+  </div>
+</section>
