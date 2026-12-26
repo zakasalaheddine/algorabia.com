@@ -5,10 +5,20 @@ import { SITE } from '../consts';
 interface Props {
   title?: string;
   description?: string;
+  canonical?: string;
 }
 
-const { title = SITE.title, description = SITE.description } = Astro.props;
-const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const {
+  title = SITE.title,
+  description = SITE.description,
+  canonical: canonicalProp,
+} = Astro.props;
+
+const pathname =
+  Astro.url.pathname === '/'
+    ? '/'
+    : Astro.url.pathname.replace(/\/$/, '');
+const canonical = canonicalProp ?? new URL(pathname, SITE.url).href;
 const ogImage = new URL(SITE.ogImage, SITE.url).href;
 ---
 
