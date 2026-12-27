@@ -5,9 +5,9 @@ import Footer from '../components/Footer.astro';
 import { SITE, CONTACT } from '../consts';
 
 const title = `Privacy Policy — ${SITE.legalName}`;
-const description = `How ${SITE.legalName} handles website visitor information and social platform data used by ${SITE.url.replace('https://', '')} and its internal publishing tools.`;
+const description = `How ${SITE.legalName} handles website visitor information and social platform data used by ${SITE.url.replace('https://', '')} and Postiz, our self-hosted social media management instance.`;
 const canonical = `${SITE.url}/privacy`;
-const lastUpdated = 'December 26, 2026';
+const lastUpdated = 'December 27, 2026';
 const postizUrl = 'https://postiz.zakadev.com';
 ---
 
@@ -33,7 +33,7 @@ const postizUrl = 'https://postiz.zakadev.com';
             This policy explains how <strong class="font-semibold text-bone">{SITE.legalName}</strong>
             (“we”, “us”) collects, uses, and protects information when you visit
             <a href={SITE.url} class="text-amber underline-offset-4 hover:underline">{SITE.url.replace('https://', '')}</a>
-            or when we use social platform APIs through our internal publishing tools.
+            or when we use social platform APIs through Postiz, our self-hosted social media management instance.
           </p>
         </header>
 
@@ -42,10 +42,11 @@ const postizUrl = 'https://postiz.zakadev.com';
             <h2 class="font-display text-2xl font-semibold tracking-tight text-bone">Who we are</h2>
             <p class="mt-4">
               {SITE.legalName} is a Wyoming limited liability company and the operator of
-              <a href={SITE.url} class="text-amber underline-offset-4 hover:underline">{SITE.url.replace('https://', '')}</a>
-              and of our internal social media publishing tools at
-              <a href={postizUrl} class="text-amber underline-offset-4 hover:underline" rel="noopener">{postizUrl.replace('https://', '')}</a>.
-              Those tools are used by {SITE.legalName} to manage our own brand accounts. They are not a public consumer product.
+              <a href={SITE.url} class="text-amber underline-offset-4 hover:underline">{SITE.url.replace('https://', '')}</a>.
+              {SITE.legalName} relies on <strong class="font-semibold text-bone">Postiz</strong>, our self-hosted social media management instance at
+              <a href={postizUrl} class="text-amber underline-offset-4 hover:underline" rel="noopener">{postizUrl.replace('https://', '')}</a>,
+              for scheduling, publishing, media management, and analytics across all of our connected social media accounts, including Instagram, Facebook, Pinterest, LinkedIn, X, and other connected platforms.
+              Postiz is used by {SITE.legalName} to manage our own brand accounts. It is not a public consumer product.
             </p>
           </section>
 
@@ -81,22 +82,27 @@ const postizUrl = 'https://postiz.zakadev.com';
           <section>
             <h2 class="font-display text-2xl font-semibold tracking-tight text-bone">Social platform data</h2>
             <p class="mt-4">
-              To schedule, publish, and measure content on {SITE.legalName}’s own brand accounts, our publishing tools connect to
+              {SITE.legalName} relies on Postiz to schedule, publish, manage media, and measure content on our own brand accounts.
+              Through Postiz, we connect to
+              <strong class="font-semibold text-bone">Instagram</strong>,
+              <strong class="font-semibold text-bone">Facebook (Meta)</strong>,
               <strong class="font-semibold text-bone">Pinterest</strong>,
-              <strong class="font-semibold text-bone">LinkedIn</strong>, and
-              <strong class="font-semibold text-bone">X</strong>
+              <strong class="font-semibold text-bone">LinkedIn</strong>,
+              <strong class="font-semibold text-bone">X</strong>,
+              and other connected social media platforms
               through each platform’s official OAuth flow. Depending on the platform and the permissions granted, we may access:
             </p>
             <ul class="mt-4 list-disc space-y-2 pl-5">
               <li>OAuth access tokens and refresh tokens</li>
-              <li>Basic account profile information</li>
-              <li>Boards and pages associated with the connected account</li>
-              <li>Scheduled and published pins and posts</li>
+              <li>Basic account and Page/profile information</li>
+              <li>Boards, pages, and channels associated with the connected account</li>
+              <li>Media assets used in scheduled or published content</li>
+              <li>Scheduled and published posts, pins, reels, and stories</li>
               <li>Post and account analytics</li>
             </ul>
             <p class="mt-4">
               We use this data <strong class="font-semibold text-bone">solely</strong> to schedule, publish, and measure content on {SITE.legalName}’s own brand accounts.
-              We do <strong class="font-semibold text-bone">not</strong> sell, rent, or share this data with third parties for advertising or any other purpose.
+              This data is <strong class="font-semibold text-bone">never</strong> sold, rented, or shared with third parties for advertising or any other purpose.
             </p>
           </section>
 
@@ -105,7 +111,7 @@ const postizUrl = 'https://postiz.zakadev.com';
             <ul class="mt-4 list-disc space-y-2 pl-5">
               <li>Operate and secure {SITE.url.replace('https://', '')}</li>
               <li>Respond to inquiries and scheduled calls</li>
-              <li>Publish and measure content on our own Pinterest, LinkedIn, and X accounts</li>
+              <li>Use Postiz to schedule, publish, manage media, and measure content on our own Instagram, Facebook (Meta), Pinterest, LinkedIn, X, and other connected social media accounts</li>
             </ul>
             <p class="mt-4">
               We do not use social platform data to build advertising profiles, and we do not share it with data brokers.
@@ -116,18 +122,21 @@ const postizUrl = 'https://postiz.zakadev.com';
             <h2 class="font-display text-2xl font-semibold tracking-tight text-bone">Data retention and deletion</h2>
             <p class="mt-4">
               We keep contact messages and booking details only as long as needed to respond and manage the conversation.
-              Social platform tokens and related account data are kept only while the relevant account remains connected to our publishing tools.
+              Social platform tokens and related account data are kept only while the relevant account remains connected to Postiz.
             </p>
             <p class="mt-4">
               Account owners can revoke OAuth access at any time in the connected-apps or app settings of the relevant platform:
             </p>
             <ul class="mt-4 list-disc space-y-2 pl-5">
+              <li>Facebook (Meta) — Business Integrations, or Apps and Websites settings</li>
+              <li>Instagram — Apps and Websites settings</li>
               <li>Pinterest — account settings for apps and connected services</li>
               <li>LinkedIn — account settings for permitted services / connected apps</li>
               <li>X — account settings for connected apps and sessions</li>
+              <li>Any other connected social media platform — that platform’s connected-apps or app settings</li>
             </ul>
             <p class="mt-4">
-              You may also request deletion of personal data we hold by emailing
+              You may also request deletion of personal data we hold at any time by emailing
               <a href={`mailto:${CONTACT.email}`} class="text-amber underline-offset-4 hover:underline">{CONTACT.email}</a>.
               After access is revoked or a deletion request is confirmed, we delete or de-identify the related tokens and stored platform data unless we must keep a limited record to meet a legal obligation.
             </p>
@@ -136,7 +145,7 @@ const postizUrl = 'https://postiz.zakadev.com';
           <section>
             <h2 class="font-display text-2xl font-semibold tracking-tight text-bone">Security</h2>
             <p class="mt-4">
-              We take reasonable technical and organizational measures to protect information under our control, including restricting access to our internal publishing tools.
+              We take reasonable technical and organizational measures to protect information under our control, including restricting access to Postiz.
               No method of transmission or storage is completely secure.
             </p>
           </section>
